@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { AnimatedFooter } from "@/components/ui/animated-footer";
+import salamanderLogo from "../assets/salamander_logo.png";
 
 const PAGES = [
   { label: "Home", to: "/" },
@@ -44,8 +45,8 @@ export default function Footer() {
       </div>
       <AnimatedFooter
         headingLines={["SALAMANDER"]}
-        leftImage="/logo1.png"
-        rightImage="/logo1.png"
+        leftImage={salamanderLogo}
+        rightImage={salamanderLogo}
         background="#0a0a0a"
         textColor="#ffffff"
         charColor="#FFED00"

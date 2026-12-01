@@ -1,9 +1,9 @@
+import HairlineLoader from "./components/originkit/ui/hairline-loader";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import MainPage from "./pages/home";
 import Contact from "./pages/Contact";
 import AboutPage from "./pages/About";
-import LoadingScreen from "./pages/LoadingScreen";
 import RouteLoader from "./components/RouteLoader";
 import { WaveGridBackground } from "./components/ui/wave-grid-background";
 
@@ -34,22 +34,21 @@ function App() {
     });
   };
 
-  useEffect(() => {
-    const hasSeenLoading = sessionStorage.getItem("loadingScreenShown");
-    if (hasSeenLoading) {
-      setIsLoading(false);
-    }
-  }, []);
-
-  const handleLoadComplete = () => {
-    sessionStorage.setItem("loadingScreenShown", "true");
-    setIsLoading(false);
-  };
-
   return (
     <div data-motion-disabled={!motionEnabled ? "true" : undefined}>
       {isLoading && (
-        <LoadingScreen onLoadComplete={handleLoadComplete} motionEnabled={motionEnabled} />
+        <HairlineLoader
+          onComplete={() => setIsLoading(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            width: "100vw",
+            height: "100vh",
+            minWidth: 0,
+            minHeight: 0,
+            zIndex: 50,
+          }}
+        />
       )}
       <WaveGridBackground
         className="pointer-events-none fixed inset-0 z-0 h-svh w-full opacity-70"

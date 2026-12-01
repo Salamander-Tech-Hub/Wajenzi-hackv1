@@ -14,7 +14,6 @@ import sidneyBarakaImg from '../assets/team/sidney.png';
 import steveKingoroImg from '../assets/team/steve-kingoro.svg';
 import christianTazmaImg from '../assets/team/christian-tazma.svg';
 import charlesMbuguaImg from '../assets/team/charles.jpeg';
-import jeniferMbalaImg from '../assets/team/jenifer_mbala.jpeg';
 import heroVideo from '../assets/Untitled design.mp4';
 import leadersTeamImg from '../assets/leaders-team.jpeg';
 import champsImg from '../assets/champs.jpeg';
@@ -66,7 +65,6 @@ const AboutPage: React.FC<AboutPageProps> = ({
     { name: 'Adrian Charles', role: 'Partnerships and Outreach Lead', bio: 'Builds and maintains partner relationships and outreach programs.', avatar: adrianCharlesImg, socials: [{ url: 'https://linkedin.com', label: 'LinkedIn' }] },
     { name: 'Randy Lutta', role: 'Team Member', bio: 'Contributes across features and community initiatives.', avatar: randyLuttaImg, socials: [{ url: 'https://github.com', label: 'GitHub' }] },
     { name: 'Sidney Baraka', role: 'Community Manager', bio: 'Organizes events and supports community contributors.', avatar: sidneyBarakaImg, socials: [{ url: 'https://twitter.com', label: 'Twitter' }] },
-    { name: 'Jenifer Mbala', role: 'Events Planner & Manager', bio: 'Plans and runs Salamander events, meetups, and community programs end to end.', avatar: jeniferMbalaImg, socials: [{ url: 'https://linkedin.com', label: 'LinkedIn' }] },
     { name: 'Steve Kingoro', role: 'Team Member', bio: 'Works on integrations and project polish.', avatar: steveKingoroImg, socials: [{ url: 'https://linkedin.com', label: 'LinkedIn' }] },
     { name: 'Christian Tazma', role: 'Open Source Projects Lead', bio: 'Coordinates open-source initiatives and contributor workflows.', avatar: christianTazmaImg, socials: [{ url: 'https://github.com', label: 'GitHub' }] },
     { name: 'Charles Mbugua', role: 'Maintainer', bio: 'Maintains core repos and reviews community PRs.', avatar: charlesMbuguaImg, socials: [{ url: 'https://github.com', label: 'GitHub' }] },

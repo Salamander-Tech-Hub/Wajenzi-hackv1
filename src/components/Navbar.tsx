@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { SpotlightNavbar } from "@/components/ui/spotlight-navbar";
-import salamanderLogo from "../assets/salamanderlogo.jpeg";
+import salamanderLogo from "../assets/salamander_logo.png";
 
 interface NavBarProps {
   motionEnabled: boolean;
