@@ -28,7 +28,17 @@ interface TeamMember {
   socials: { url: string; label: string }[];
 }
 
-const AboutPage: React.FC = () => {
+interface AboutPageProps {
+  motionEnabled: boolean;
+  motionToggleDisabled: boolean;
+  onToggleMotion: () => void;
+}
+
+const AboutPage: React.FC<AboutPageProps> = ({
+  motionEnabled,
+  motionToggleDisabled,
+  onToggleMotion,
+}) => {
   const founders = [
     {
       name: 'Andrew Kim J.',
@@ -64,7 +74,11 @@ const AboutPage: React.FC = () => {
 
   return (
     <div className="relative z-10 flex flex-col min-h-screen bg-transparent font-sans text-slate-100">
-      <NavBar />
+      <NavBar
+        motionEnabled={motionEnabled}
+        motionToggleDisabled={motionToggleDisabled}
+        onToggleMotion={onToggleMotion}
+      />
 
       <main className="flex-grow pt-20">
         {/* Hero */}
@@ -233,19 +247,6 @@ const AboutPage: React.FC = () => {
                 </ThemeCard>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* Culture / “See us in action” video placeholder */}
-        <section className="py-24">
-          <div className="container mx-auto px-6">
-            <h2 className="text-4xl font-bold text-white text-center mb-4">See us in action</h2>
-            <p className="text-slate-200 text-center max-w-xl mx-auto mb-12">
-              A short clip of our culture, events, or day-to-day. Drop your video here.
-            </p>
-            <ThemeCard className="overflow-hidden max-w-4xl mx-auto">
-              <MediaPlaceholder type="video" aspectRatio="video" label="Company or culture video" className="w-full" />
-            </ThemeCard>
           </div>
         </section>
 

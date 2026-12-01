@@ -13,7 +13,17 @@ interface ContactForm {
   message: string;
 }
 
-const ContactSection: React.FC = () => {
+interface ContactSectionProps {
+  motionEnabled: boolean;
+  motionToggleDisabled: boolean;
+  onToggleMotion: () => void;
+}
+
+const ContactSection: React.FC<ContactSectionProps> = ({
+  motionEnabled,
+  motionToggleDisabled,
+  onToggleMotion,
+}) => {
   const [formData, setFormData] = useState<ContactForm>({
     firstName: '',
     lastName: '',
@@ -38,7 +48,11 @@ const ContactSection: React.FC = () => {
 
   return (
     <section className="relative z-10 min-h-screen bg-transparent py-16 px-4 text-white">
-      <NavBar />
+      <NavBar
+        motionEnabled={motionEnabled}
+        motionToggleDisabled={motionToggleDisabled}
+        onToggleMotion={onToggleMotion}
+      />
       <div className="container mx-auto max-w-6xl mt-24">
         {/* Header Section */}
         <div className="mb-16 text-center">

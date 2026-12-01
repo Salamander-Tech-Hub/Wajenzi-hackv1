@@ -9,6 +9,7 @@ This repository is the community website: mission, team, events, and ways to get
 - **Home** — story, community impact, and how to join
 - **About** — mission, founders, and core team
 - **Contact** — events, partnerships, and collaboration
+- **Contribution** (planned) — regular contributors and the stacks they work in. Spec: [docs/contribution-page.md](docs/contribution-page.md)
 - **GitHub** — [Salamander-Tech-Hub](https://github.com/Salamander-Tech-Hub)
 
 ## Run locally

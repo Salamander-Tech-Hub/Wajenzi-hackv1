@@ -2,7 +2,13 @@ import { useEffect, useState } from 'react';
 import DecryptedText from '../components/DecryptedText';
 import { motion } from 'motion/react';
 
-const LoadingScreen = ({ onLoadComplete }: { onLoadComplete: () => void }) => {
+const LoadingScreen = ({
+  onLoadComplete,
+  motionEnabled,
+}: {
+  onLoadComplete: () => void;
+  motionEnabled: boolean;
+}) => {
   const [displayText, setDisplayText] = useState(false);
   const [showProgress, setShowProgress] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -39,7 +45,7 @@ const LoadingScreen = ({ onLoadComplete }: { onLoadComplete: () => void }) => {
     <motion.div
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: motionEnabled ? 0.5 : 0 }}
       className="fixed inset-0 w-screen h-screen bg-black flex items-center justify-center z-50 overflow-hidden"
       style={{
         background: 'radial-gradient(circle at center, #0a0a0a 0%, #000000 100%)'
@@ -82,7 +88,7 @@ const LoadingScreen = ({ onLoadComplete }: { onLoadComplete: () => void }) => {
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: motionEnabled ? 0.6 : 0 }}
           className="border border-[#FCD34D]/30 rounded-lg overflow-hidden shadow-2xl"
           style={{
             background: 'rgba(5, 5, 5, 0.95)',
@@ -223,14 +229,14 @@ const LoadingScreen = ({ onLoadComplete }: { onLoadComplete: () => void }) => {
 
         {/* Ambient Effects */}
         <motion.div
-          animate={{
+          animate={motionEnabled ? {
             boxShadow: [
               '0 0 40px rgba(252, 211, 77, 0.2)',
               '0 0 60px rgba(252, 211, 77, 0.4)',
               '0 0 40px rgba(252, 211, 77, 0.2)'
             ]
-          }}
-          transition={{ duration: 3, repeat: Infinity }}
+          } : undefined}
+          transition={motionEnabled ? { duration: 3, repeat: Infinity } : undefined}
           className="absolute inset-0 rounded-lg pointer-events-none"
         />
       </div>
@@ -246,7 +252,7 @@ const LoadingScreen = ({ onLoadComplete }: { onLoadComplete: () => void }) => {
             transparent 1px,
             transparent 2px
           )`,
-          animation: 'scanlines 8s linear infinite'
+          animation: motionEnabled ? 'scanlines 8s linear infinite' : 'none'
         }}
       />
 

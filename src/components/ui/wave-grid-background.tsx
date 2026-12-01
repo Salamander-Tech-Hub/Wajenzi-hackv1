@@ -150,6 +150,8 @@ export interface WaveGridBackgroundProps {
   autoAnimate?: boolean;
   /** Apply the vignette + RGB-shift post-processing pass. Defaults to true. */
   vignette?: boolean;
+  /** Disable cursor and automatic motion while keeping the static background visible. */
+  motionEnabled?: boolean;
 }
 
 export function WaveGridBackground({
@@ -166,6 +168,7 @@ export function WaveGridBackground({
   waveJitter = 0.2,
   autoAnimate = true,
   vignette = true,
+  motionEnabled = true,
 }: WaveGridBackgroundProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -182,6 +185,7 @@ export function WaveGridBackground({
     waveMaxHeight,
     waveJitter,
     autoAnimate,
+    motionEnabled,
   });
   useEffect(() => {
     propsRef.current = {
@@ -194,6 +198,7 @@ export function WaveGridBackground({
       waveMaxHeight,
       waveJitter,
       autoAnimate,
+      motionEnabled,
     };
   });
 
@@ -509,9 +514,16 @@ export function WaveGridBackground({
       colorUniforms.uColorHigh.value.set(p.colorHigh);
       scene.background = new THREE.Color(p.colorBase).multiplyScalar(0.5);
 
-      updateTrail(delta);
-      lerpedMouse.x += (mouse.x - lerpedMouse.x) * 0.04;
-      lerpedMouse.y += (mouse.y - lerpedMouse.y) * 0.04;
+      if (p.motionEnabled) {
+        updateTrail(delta);
+        lerpedMouse.x += (mouse.x - lerpedMouse.x) * 0.04;
+        lerpedMouse.y += (mouse.y - lerpedMouse.y) * 0.04;
+      } else {
+        trail.length = 0;
+        trailUniforms.uTrailCount.value = 0;
+        mouse.set(0, 0);
+        lerpedMouse.set(0, 0);
+      }
       positionCamera(lerpedMouse.x, lerpedMouse.y);
       composer.render();
     });
