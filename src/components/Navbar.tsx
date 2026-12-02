@@ -12,11 +12,15 @@ const NavBar = ({ motionEnabled, motionToggleDisabled, onToggleMotion }: NavBarP
   return (
     <header className="fixed top-0 z-50 w-full">
       <div className="relative mx-auto flex h-20 max-w-7xl items-center justify-center px-6">
-        <Link to="/" className="absolute left-6 flex items-center">
+        <Link
+          to="/"
+          className="absolute left-6 flex h-12 w-36 items-center overflow-hidden md:h-14 md:w-48"
+          aria-label="Salamander Tech Hub home"
+        >
           <img
             src={salamanderLogo}
             alt="Salamander Tech Hub logo"
-            className="h-10 w-auto object-contain"
+            className="absolute left-0 top-1/2 w-full -translate-y-1/2 object-contain"
           />
         </Link>
         <div className="flex items-center gap-3">

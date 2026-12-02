@@ -1,9 +1,14 @@
 import React, { useState } from 'react';
 import NavBar from '../components/Navbar';
 import ThemeButton from '../components/ThemeButton';
-import { CONTACT_EMAIL } from '@/data/links';
+import BookshelfCoverFlip from '../components/originkit/ui/bookshelf-cover-flip';
 
-const Bg = "/contact-component.png";
+const SOCIAL_BOOKS = [
+  { title: 'LinkedIn', subtitle: '@salamander-tech-hub', href: 'https://www.linkedin.com/company/salamander-tech-hub', spineColor: '#243B64', textColor: '#FFFFFF', coverColor: '#243B64' },
+  { title: 'Instagram', subtitle: '@salamander_hub', spineColor: '#B83B72', textColor: '#FFFFFF', coverColor: '#B83B72' },
+  { title: 'TikTok', subtitle: '@salamander_hub', href: 'https://www.tiktok.com/@salamandertechhub', spineColor: '#161616', textColor: '#FFFFFF', coverColor: '#161616' },
+  { title: 'X', subtitle: '@Salamander_hub', href: 'https://x.com/Salamander_hub?s=20', spineColor: '#E7E1D5', textColor: '#161616', coverColor: '#E7E1D5' },
+];
 
 interface ContactForm {
   firstName: string;
@@ -161,55 +166,26 @@ const ContactSection: React.FC<ContactSectionProps> = ({
           </div>
 
           {/* Social Media Section */}
-          <div className="bg-[#FFED00] backdrop-blur-sm rounded-2xl p-8 border border-gray-800 h-full">
-            <div className="text-center h-full flex flex-col justify-center mx-auto">
-              <h3 className="text-2xl font-bold mb-8 text-gray-900">Follow us on</h3>
-              <div className='items-center justify-center mx-auto'>
-                <img src={Bg} alt="Social Media" className='h-72' />
-              </div>
-
-
-
-
-              {/* Additional Info */}
-              <div className="mt-12 text-gray-900">
-                <p className="mb-4 text-lg font-semibold text-black">Stay connected with us</p>
-                <p className="text-sm leading-relaxed text-neutral-900">
-                  Follow our social media channels to get the latest updates, event announcements, and exclusive content.
-                </p>
+          <div className="overflow-hidden rounded-2xl border border-[#FFED00]/30 bg-[#0b0b0b]/90 p-6 shadow-[0_20px_80px_rgba(0,0,0,0.35)] md:p-8">
+            <div className="text-center">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-[#FFED00]">Find us online</p>
+              <h3 className="text-3xl font-bold text-white">Stay connected</h3>
+              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-neutral-300">
+                Flip through our social handles and keep up with the latest from Salamander Tech Hub.
+              </p>
+              <div className="mx-auto mt-6 h-[360px] w-full max-w-[560px]">
+                <BookshelfCoverFlip
+                  books={SOCIAL_BOOKS}
+                  label="Social media"
+                  monogram="S"
+                  background="transparent"
+                  style={{ width: '100%', height: '100%', minWidth: 0, minHeight: 0 }}
+                />
               </div>
             </div>
           </div>
         </div>
 
-        {/* Additional Contact Info */}
-        <div className="mt-16 border-t border-white/20 pt-10 text-center">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            <div>
-              <h4 className="mb-2 text-lg font-bold tracking-wide text-[#FFF44F] drop-shadow-[0_0_16px_rgba(255,244,79,0.45)]">
-                Email
-              </h4>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="text-lg font-semibold text-white hover:text-[#FFF44F]"
-              >
-                {CONTACT_EMAIL}
-              </a>
-            </div>
-            <div>
-              <h4 className="mb-2 text-lg font-bold tracking-wide text-[#FFF44F] drop-shadow-[0_0_16px_rgba(255,244,79,0.45)]">
-                Phone
-              </h4>
-              <p className="text-lg font-semibold text-white">+254 717600514</p>
-            </div>
-            <div>
-              <h4 className="mb-2 text-lg font-bold tracking-wide text-[#FFF44F] drop-shadow-[0_0_16px_rgba(255,244,79,0.45)]">
-                Office
-              </h4>
-              <p className="text-lg font-semibold text-white">Nairobi, Kenya</p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );
