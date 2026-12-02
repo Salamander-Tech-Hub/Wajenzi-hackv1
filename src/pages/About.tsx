@@ -91,7 +91,7 @@ const AboutPage: React.FC<AboutPageProps> = ({
               <span className="text-primary font-bold">open source software</span>.
             </p>
             </div>
-            {/* Hero media placeholder – full-width banner / hero video */}
+            {/* Hero media placeholder, full-width banner / hero video */}
             <div className="max-w-5xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-slate-800/80">
               <video
                 src={heroVideo}
@@ -164,7 +164,7 @@ const AboutPage: React.FC<AboutPageProps> = ({
           </div>
         </section>
 
-        {/* Our Story – alternating text + media */}
+        {/* Our Story, alternating text + media */}
         <section className="py-24">
           <div className="container mx-auto px-6">
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs">The story</span>
@@ -204,7 +204,7 @@ const AboutPage: React.FC<AboutPageProps> = ({
           </div>
         </section>
 
-        {/* Founding Partners – with image placeholders */}
+        {/* Founding Partners, with image placeholders */}
         <section className="py-24 border-y border-slate-800/50 bg-black/55">
           <div className="container mx-auto px-6">
             <span className="text-primary font-black uppercase tracking-[0.3em] text-xs">The visionaries</span>
@@ -221,7 +221,7 @@ const AboutPage: React.FC<AboutPageProps> = ({
                         src={founder.avatar}
                       />
                     ) : (
-                      <MediaPlaceholder type="image" aspectRatio="portrait" label={`${founder.name} – add photo`} className="w-full h-full rounded-none border-0" />
+                      <MediaPlaceholder type="image" aspectRatio="portrait" label={`${founder.name}, add photo`} className="w-full h-full rounded-none border-0" />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent z-10 pointer-events-none" />
                     <div className="absolute bottom-0 left-0 p-8 z-20 w-full">

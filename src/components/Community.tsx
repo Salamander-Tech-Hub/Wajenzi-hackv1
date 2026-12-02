@@ -31,7 +31,7 @@ const EVENTS = [
   {
     title: "Contributor workshops",
     tag: "Documentation",
-    body: "Pairing sessions and public docs so first-time contributors land a real pull request — not just watch a talk.",
+    body: "Pairing sessions and public docs so first-time contributors land a real pull request, not just watch a talk.",
   },
   {
     title: "Community meetups",
@@ -58,7 +58,7 @@ export default function Community() {
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             Salamander Tech Hub runs workshops, meetups, and contributor loops
-            in Nairobi. The numbers below come from the community itself —
+            in Nairobi. The numbers below come from the community itself,
             members, contributions, and the programs we host.
           </p>
         </div>

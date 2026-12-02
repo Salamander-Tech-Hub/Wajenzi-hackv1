@@ -12,7 +12,7 @@ const PILLARS = [
   {
     icon: BookOpen,
     title: "Educate",
-    body: "Workshops, pairing, and public docs so first-time contributors can land a real pull request — not just watch a talk.",
+    body: "Workshops, pairing, and public docs so first-time contributors can land a real pull request, not just watch a talk.",
   },
   {
     icon: Hammer,
@@ -30,7 +30,7 @@ const REASONS = [
   {
     icon: Globe2,
     title: "Rooted in Nairobi",
-    body: "We ship for the constraints we live with — connectivity, cost, and the talent already here. Built in Kenya, useful far beyond it.",
+    body: "We ship for the constraints we live with: connectivity, cost, and the talent already here. Built in Kenya, useful far beyond it.",
   },
   {
     icon: Users,
@@ -63,7 +63,7 @@ export default function Story() {
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
               Salamander Tech Hub is a Nairobi open-source community founded in
               2025. We educate and empower developers, designers, and makers to
-              contribute to real software — not as spectators, but as
+              contribute to real software, not as spectators, but as
               maintainers. Open source is for everyone. We forge the tools that
               power that future, one pull request at a time.
             </p>
