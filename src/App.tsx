@@ -36,7 +36,7 @@ function App() {
 
   return (
     <div data-motion-disabled={!motionEnabled ? "true" : undefined}>
-      {isLoading && (
+      {isLoading ? (
         <HairlineLoader
           onComplete={() => setIsLoading(false)}
           style={{
@@ -49,51 +49,54 @@ function App() {
             zIndex: 50,
           }}
         />
+      ) : (
+        <>
+          <WaveGridBackground
+            className="pointer-events-none fixed inset-0 z-0 h-svh w-full opacity-70"
+            colorBase="#111111"
+            colorHigh="#FFED00"
+            waveAmplitude={0.32}
+            motionEnabled={motionEnabled}
+            autoAnimate={motionEnabled}
+            vignette
+          />
+          <Router>
+            <RouteLoader />
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <MainPage
+                    motionEnabled={motionEnabled}
+                    motionToggleDisabled={systemReducedMotion}
+                    onToggleMotion={toggleMotion}
+                  />
+                }
+              />
+              <Route
+                path="/contact"
+                element={
+                  <Contact
+                    motionEnabled={motionEnabled}
+                    motionToggleDisabled={systemReducedMotion}
+                    onToggleMotion={toggleMotion}
+                  />
+                }
+              />
+              <Route
+                path="/about"
+                element={
+                  <AboutPage
+                    motionEnabled={motionEnabled}
+                    motionToggleDisabled={systemReducedMotion}
+                    onToggleMotion={toggleMotion}
+                  />
+                }
+              />
+            </Routes>
+          </Router>
+        </>
       )}
-      <WaveGridBackground
-        className="pointer-events-none fixed inset-0 z-0 h-svh w-full opacity-70"
-        colorBase="#111111"
-        colorHigh="#FFED00"
-        waveAmplitude={0.32}
-        motionEnabled={motionEnabled}
-        autoAnimate={motionEnabled}
-        vignette
-      />
-      <Router>
-        <RouteLoader />
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <MainPage
-                motionEnabled={motionEnabled}
-                motionToggleDisabled={systemReducedMotion}
-                onToggleMotion={toggleMotion}
-              />
-            }
-          />
-          <Route
-            path="/contact"
-            element={
-              <Contact
-                motionEnabled={motionEnabled}
-                motionToggleDisabled={systemReducedMotion}
-                onToggleMotion={toggleMotion}
-              />
-            }
-          />
-          <Route
-            path="/about"
-            element={
-              <AboutPage
-                motionEnabled={motionEnabled}
-                motionToggleDisabled={systemReducedMotion}
-                onToggleMotion={toggleMotion}
-              />
-            }
-          />
-        </Routes>
-      </Router>
     </div>
   );
 }
